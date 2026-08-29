@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Akshara Kaduru | Personal Portfolio</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #071a13;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(7, 26, 19, 0.90);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #7cffb2;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #7cffb2;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 30px 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #1d8f55;
+            filter: blur(150px);
+            opacity: 0.25;
+            top: 10%;
+            left: 5%;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #36c978;
+            filter: blur(150px);
+            opacity: 0.12;
+            bottom: 5%;
+            right: 5%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h4 {
+            color: #7cffb2;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(45px, 7vw, 78px);
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 span {
+            color: #7cffb2;
+        }
+
+        .hero-text h2 {
+            font-size: 25px;
+            color: #c7d5ce;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            color: #aabbb3;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid #7cffb2;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #7cffb2;
+            color: #071a13;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(124, 255, 178, 0.2);
+        }
+
+        .btn-outline {
+            color: #7cffb2;
+        }
+
+        .btn-outline:hover {
+            background: #7cffb2;
+            color: #071a13;
+        }
+
+        /* =========================
+           PROFILE CARD
+        ========================== */
+
+        .profile-card {
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-circle {
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            border: 2px solid #7cffb2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #102c20, #071a13);
+            box-shadow: 0 0 70px rgba(124, 255, 178, 0.15);
+            font-size: 100px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* =========================
+           GENERAL SECTION
+        ========================== */
+
+        section {
+            padding: 100px 30px;
+        }
+
+        .section-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+        }
+
+        .section-title span {
+            color: #7cffb2;
+        }
+
+        .section-title p {
+            color: #91a29b;
+            margin-top: 10px;
+        }
+
+        /* =========================
+           ABOUT
+        ========================== */
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #aabbb3;
+            margin-bottom: 15px;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-card {
+            padding: 22px;
+            background: #0d271c;
+            border: 1px solid rgba(124, 255, 178, 0.12);
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: #7cffb2;
+        }
+
+        .info-card h3 {
+            color: #7cffb2;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .info-card p {
+            color: #b9c7c0;
+        }
+
+        /* =========================
+           SKILLS
+        ========================== */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #0d271c;
+            padding: 30px 20px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid rgba(124, 255, 178, 0.1);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: #7cffb2;
+        }
+
+        .skill-card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            font-size: 13px;
+            color: #91a29b;
+        }
+
+        /* =========================
+           PROJECTS
+        ========================== */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #0d271c;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(124, 255, 178, 0.1);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: #7cffb2;
+        }
+
+        .project-image {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            background: #123526;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-content p {
+            color: #91a29b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            color: #7cffb2;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .project-link:hover {
+            letter-spacing: 0.5px;
+        }
+
+        /* =========================
+           CERTIFICATIONS
+        ========================== */
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .certificate-card {
+            background: #0d271c;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid rgba(124, 255, 178, 0.1);
+            transition: 0.3s;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-6px);
+            border-color: #7cffb2;
+        }
+
+        .certificate-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .certificate-card h3 {
+            color: #7cffb2;
+            margin-bottom: 8px;
+        }
+
+        .certificate-card p {
+            color: #91a29b;
+            font-size: 14px;
+        }
+
+        /* =========================
+           EDUCATION
+        ========================== */
+
+        .timeline {
+            max-width: 800px;
+            margin: auto;
+            border-left: 2px solid #7cffb2;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            background: #0d271c;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #7cffb2;
+            position: absolute;
+            left: -38px;
+            top: 30px;
+        }
+
+        .timeline-item h3 {
+            color: #7cffb2;
+        }
+
+        .timeline-item span {
+            color: #84968e;
+            font-size: 14px;
+        }
+
+        .timeline-item p {
+            color: #aabbb3;
+            margin-top: 10px;
+        }
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        .contact-box {
+            max-width: 750px;
+            margin: auto;
+            background: #0d271c;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(124, 255, 178, 0.12);
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #254537;
+            border-radius: 10px;
+            background: #071a13;
+            color: white;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #7cffb2;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            padding: 10px 20px;
+            border: 1px solid #7cffb2;
+            border-radius: 25px;
+            color: #7cffb2;
+            transition: 0.3s;
+        }
+
+        .social-link:hover {
+            background: #7cffb2;
+            color: #071a13;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #84968e;
+        }
+
+        footer span {
+            color: #7cffb2;
+        }
+
+        /* =========================
+           SCROLL ANIMATION
+        ========================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .profile-card {
+                order: -1;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .certifications-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #071a13;
+                flex-direction: column;
+                align-items: center;
+                padding: 25px;
+                display: none;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            section {
+                padding: 75px 20px;
+            }
+
+            .profile-circle {
+                width: 220px;
+                height: 220px;
+                font-size: 70px;
+            }
+
+            .skills-grid,
+            .projects-grid,
+            .certifications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-info {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 25px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .hero-text h2 {
+                font-size: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">
+                A<span>K</span>
+            </div>
+
+            <div class="menu-btn" onclick="toggleMenu()">
+                ☰
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#skills">Skills</a></li>
+
+                <li><a href="#projects">Projects</a></li>
+
+                <li><a href="#education">Education</a></li>
+
+                <li><a href="#certifications">Certificates</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-container">
+
+            <div class="hero-text">
+
+                <h4>Hello, I'm</h4>
+
+                <h1>
+                    Akshara <span>Kaduru</span>
+                </h1>
+
+                <h2>
+                    Computer Science Student & Web Developer
+                </h2>
+
+                <p>
+                    I'm a B.Tech Computer Science student passionate about
+                    web development, programming, technology, and building
+                    creative digital solutions.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#projects" class="btn btn-primary">
+                        View My Work
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                    </a>
+
+                    <!-- Resume Button -->
+                    <a href="Akshara_Kaduru_Resume.pdf"
+                       target="_blank"
+                       class="btn btn-outline">
+                        📄 Download Resume
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-card">
+
+                <div class="profile-circle">
+                    👩🏻‍💻
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section id="about">
+
+        <div class="section-container reveal">
+
+            <div class="section-title">
+
+                <h2>About <span>Me</span></h2>
+
+                <p>
+                    Get to know me and my journey
+                </p>
+
+            </div>
+
+
+            <div class="about-content">
+
+                <div class="about-text">
+
+                    <p>
+                        I am a Computer Science student interested in
+                        software development, web development, and
+                        modern technologies.
+                    </p>
+
+                    <p>
+                        I enjoy learning new technologies, developing
+                        projects, solving programming problems, and
+                        turning ideas into useful applications.
+                    </p>
+
+                    <p>
+                        Currently, I am improving my programming,
+                        web development, data analysis, and
+                        problem-solving skills.
+                    </p>
+
+                </div>
+
+
+                <div class="about-info">
+
+                    <div class="info-card">
+
+                        <h3>🎓 Education</h3>
+
+                        <p>
+                            B.Tech CSE
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>💻 Focus</h3>
+
+                        <p>
+                            Web Development
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>🌱 Learning</h3>
+
+                        <p>
+                            Java & Full Stack
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>🚀 Goal</h3>
+
+                        <p>
+                            Software Developer
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SKILLS
+    ========================== -->
+
+    <section id="skills">
+
+        <div class="section-container reveal">
+
+            <div class="section-title">
+
+                <h2>My <span>Skills</span></h2>
+
+                <p>
+                    Technologies I'm learning and working with
+                </p>
+
+            </div>
+
+
+            <div class="skills-grid">
+
+
+                <div class="skill-card">
+
+                    <div class="icon">🌐</div>
+
+                    <h3>HTML</h3>
+
+                    <p>
+                        Building structured web pages
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">🎨</div>
+
+                    <h3>CSS</h3>
+
+                    <p>
+                        Creating responsive designs
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">⚡</div>
+
+                    <h3>JavaScript</h3>
+
+                    <p>
+                        Adding interactive functionality
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">🐍</div>
+
+                    <h3>Python</h3>
+
+                    <p>
+                        Programming and problem solving
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">©️</div>
+
+                    <h3>C</h3>
+
+                    <p>
+                        Programming fundamentals
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">☕</div>
+
+                    <h3>Java</h3>
+
+                    <p>
+                        Developing programming skills
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">📊</div>
+
+                    <h3>Power BI</h3>
+
+                    <p>
+                        Data visualization and analytics
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">🔧</div>
+
+                    <h3>Git & GitHub</h3>
+
+                    <p>
+                        Version control and collaboration
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+<!-- =========================
+     PROJECTS
+========================== -->
+
+<section id="projects">
+
+    <div class="section-container reveal">
+
+        <div class="section-title">
+
+            <h2>My <span>Projects</span></h2>
+
+            <p>
+                Some of the projects I've worked on
+            </p>
+
+        </div>
+
+
+        <div class="projects-grid">
+
+
+            <!-- =========================
+                 KISAN MITHRA
+            ========================== -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    🌾
+                </div>
+
+                <div class="project-content">
+
+                    <h3>
+                        Kisan Mithra
+                    </h3>
+
+                    <p>
+                        A smart agriculture platform designed to
+                        provide farmers with useful farming
+                        information, crop recommendations,
+                        weather information and digital tools.
+                    </p>
+
+                    <a href="https://kisanmithra-eco.netlify.app"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View Project →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 HOTEL WEBSITE
+            ========================== -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    🏨
+                </div>
+
+                <div class="project-content">
+
+                    <h3>
+                        Hotel Website
+                    </h3>
+
+                    <p>
+                        A modern responsive hotel website created
+                        using HTML, CSS and JavaScript with a
+                        clean and user-friendly design.
+                    </p>
+
+                    <a href="https://aksharak02.github.io/Minerva__Grand__Hotel/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View Project →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 WEATHER APP
+            ========================== -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    🌤️
+                </div>
+
+                <div class="project-content">
+
+                    <h3>
+                        Weather App
+                    </h3>
+
+                    <p>
+                        A responsive weather application that provides
+                        weather information through a simple and
+                        user-friendly interface.
+                    </p>
+
+                    <a href="https://aksharak02.github.io/Weather_app/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View Project →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- =========================
+         EDUCATION
+    ========================== -->
+
+    <section id="education">
+
+        <div class="section-container reveal">
+
+            <div class="section-title">
+
+                <h2>My <span>Education</span></h2>
+
+                <p>
+                    My academic journey
+                </p>
+
+            </div>
+
+
+            <div class="timeline">
+
+
+                <div class="timeline-item">
+
+                    <h3>
+                        B.Tech – Computer Science & Engineering
+                    </h3>
+
+                    <span>
+                        2025 – Present
+                    </span>
+
+                    <p>
+                        Currently pursuing B.Tech in Computer Science
+                        and Engineering.
+                    </p>
+
+                    <p>
+                        Interested in programming, web development,
+                        data analysis and emerging technologies.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <h3>
+                        Higher Secondary Education
+                    </h3>
+
+                    <span>
+                        Completed
+                    </span>
+
+                    <p>
+                        Completed higher secondary education and
+                        developed an interest in technology and
+                        programming.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     CERTIFICATIONS
+========================== -->
+
+<section id="certifications">
+
+    <div class="section-container reveal">
+
+        <div class="section-title">
+
+            <h2>My <span>Certifications</span></h2>
+
+            <p>
+                Courses and certifications I've completed
+            </p>
+
+        </div>
+
+
+        <div class="certifications-grid">
+
+
+            <!-- THIRANEX WEB DEVELOPMENT -->
+
+            <div class="certificate-card">
+
+                <div class="icon">
+                    🌐
+                </div>
+
+                <h3>
+                    Web Development Internship
+                </h3>
+
+                <p>
+                    Thiranex
+                </p>
+
+                <p>
+                    17 June 2026 – 16 July 2026
+                </p>
+
+                <a href="Thiranex_Web_Development_Internship.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="certificate-link">
+
+                    📜 View Certificate →
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+
+    <section id="contact">
+
+        <div class="section-container reveal">
+
+            <div class="section-title">
+
+                <h2>Contact <span>Me</span></h2>
+
+                <p>
+                    Let's connect and build something amazing
+                </p>
+
+            </div>
+
+
+            <div class="contact-box">
+
+                <form class="contact-form"
+                      onsubmit="sendMessage(event)">
+
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Your Name"
+                        required
+                    >
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Your Email"
+                        required
+                    >
+
+
+                    <textarea
+                        id="message"
+                        placeholder="Your Message"
+                        required
+                    ></textarea>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Send Message
+                    </button>
+
+
+                </form>
+
+
+                <!-- Social Links -->
+
+                <div class="social-links">
+
+                    <!-- Replace with your actual GitHub URL -->
+                    <a href="https://github.com/AksharaK02"
+                       target="_blank"
+                       class="social-link">
+
+                        💻 GitHub
+
+                    </a>
+
+
+                    <!-- Replace with your actual LinkedIn URL -->
+                    <a href="https://www.linkedin.com/in/akshara-kaduru-a697a4404/"
+                       target="_blank"
+                       class="social-link">
+
+                        🔗 LinkedIn
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+
+            © 2026
+            <span>Akshara Kaduru</span>.
+
+            Built with ❤️ using HTML, CSS & JavaScript.
+
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* =========================
+           MOBILE MENU
+        ========================== */
+
+        function toggleMenu() {
+
+            const navLinks =
+                document.getElementById("navLinks");
+
+            navLinks.classList.toggle("show");
+
+        }
+
+
+        /* =========================
+           CLOSE MOBILE MENU
+        ========================== */
+
+        document
+            .querySelectorAll(".nav-links a")
+            .forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    document
+                        .getElementById("navLinks")
+                        .classList.remove("show");
+
+                });
+
+            });
+
+
+        /* =========================
+           SCROLL REVEAL ANIMATION
+        ========================== */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+
+        function revealOnScroll() {
+
+            revealElements.forEach(element => {
+
+                const windowHeight =
+                    window.innerHeight;
+
+                const elementTop =
+                    element.getBoundingClientRect().top;
+
+
+                if (elementTop < windowHeight - 100) {
+
+                    element.classList.add("active");
+
+                }
+
+            });
+
+        }
+
+
+        window.addEventListener(
+            "scroll",
+            revealOnScroll
+        );
+
+
+        revealOnScroll();
+
+
+        /* =========================
+           CONTACT FORM
+        ========================== */
+
+        function sendMessage(event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById("name").value;
+
+
+            alert(
+                "Thank you, " +
+                name +
+                "! Your message has been received."
+            );
+
+
+            document
+                .querySelector(".contact-form")
+                .reset();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
